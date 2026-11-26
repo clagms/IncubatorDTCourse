@@ -1,10 +1,8 @@
 # Incubator Digital Twin Course
 
-This repository hosts the materials that guide the reader into building a digital twin for the [incubator project](https://github.com/INTO-CPS-Association/example_digital-twin_incubator).
+This repository contains the practical materials for the Digital Twin Engineering course. You build a digital twin for a temperature-controlled incubator, from messaging and data logging through modelling, calibration, monitoring, and 3D visualisation.
 
-The idea is to give a step by step guide with examples on how to build a digital twin for an incubator. 
-
-Each module is in a separate folder, containing one or more Jupyter notebooks. It is **strongly recommended that modules and jupyter notebooks are followed in order**, as they sometimes depend on each other.
+Start with the [course activities index](#course-organization-and-activities-index) and work through the modules in order. Later activities reuse scripts, models, and services from earlier modules.
 
 ## Contents
 - [Incubator Digital Twin Course](#incubator-digital-twin-course)
@@ -126,8 +124,20 @@ We will use python as the main programming language for creating the digital twi
 
 ## Course Organization and Activities Index
 
-The course is organized in different folders, to be followed in their alphanumerical order.
-Each folder contains one or more jupyter notebooks that you should run and go carefully over.
+Start with the [terminal and process tutorial](0-Pre-requisites/0-TerminalAndProcesses.md) and [Git setup notebook](0-Pre-requisites/1-Git.ipynb). The Git notebook shows how to initialise the `incubator_dt` submodule, which supplies the [reference implementation](incubator_dt) and experimental data used in the course. Work through each module's Jupyter notebooks or HTML tutorials in filename order.
+
+| Module | What you do |
+| --- | --- |
+| [0. Prerequisites](0-Pre-requisites) | Practise using the terminal and Git, run containers with Docker, exchange messages with RabbitMQ, and write and query time-series data in InfluxDB. |
+| [1. Incubator services](1-Incubator-Service) | Build a request–reply average service, subscribe to temperature readings to calculate a moving average, and use deviations from that average to trigger reconfiguration of the physical twin. |
+| [2. Controller modelling](2-Controller-Modelling) | Model a temperature controller as a state machine, simulate it step by step using an FMI-style interface, and deploy it as a service. |
+| [3. Physics modelling](3-Physics-Modelling) | Simulate the incubator's thermal dynamics with ordinary differential equations, train a PyTorch model to predict temperature, and deploy a service that compares predictions with measurements. |
+| [4. Calibration](4-Calibration) | Practise least-squares fitting for algebraic and differential equation models, then estimate thermal model parameters from a heating and cooling experiment. |
+| [5. Physical twin emulator](5-IncubatorPTEmulator) | Deploy the calibrated thermal model as an incubator emulator and build a service that records its data in InfluxDB. |
+| [6. Putting it all together](6-PuttingItAllTogether) | Run the emulator, controller, and supporting services together as an incubator digital twin on your computer. |
+| [7. Software sensing](7-SoftwareSensing) | Estimate the incubator's internal state from measurements using Kalman and particle filters. An advanced exercise uses a neural network to estimate heater temperature. |
+| [8. Monitoring](8-Monitoring) | Query incubator readings from InfluxDB, check controller behaviour against a Signal Temporal Logic specification, and record the resulting robustness scores. |
+| [9. Visualisation](9-Visualisation) | Follow three HTML tutorials to build a 3D incubator in Godot and turn it into a digital shadow that displays live temperature and actuator state using RabbitMQ messages. |
 
 ## Repository Maintenance
 
