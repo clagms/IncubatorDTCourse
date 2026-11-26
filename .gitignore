@@ -31,5 +31,6 @@
 7-SoftwareSensing/lorenz63.py
 7-SoftwareSensing/obs_lorenz63.py
 9-Visualisation-Bentley/
+9-Visualisation/.godot/
 
 /8-Monitoring/stl_monitoring_service.py
